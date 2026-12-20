@@ -1,0 +1,48 @@
+{% extends 'fights/base.html' %}
+
+{% block title %}{{ event.name }} | Fight Management System{% endblock %}
+
+{% block content %}
+    <!-- Return to the event list using its named URL pattern. -->
+    <a href="{% url 'event_list' %}">&larr; Back to Fight Events</a>
+
+    <section class="card">
+        <h2>{{ event.name }}</h2>
+
+        <p><strong>Date:</strong> {{ event.date }}</p>
+        <p><strong>Start time:</strong> {{ event.start_time }}</p>
+        <p><strong>Location:</strong> {{ event.location }}</p>
+
+        <!-- Display the readable event status instead of its database code. -->
+        <p><strong>Status:</strong> {{ event.get_status_display }}</p>
+    </section>
+
+    <h2>Scheduled Matchups</h2>
+
+    <!-- The view supplies matches related to this event.
+         Each match contains references to its two participating fighters. -->
+    {% for match in matches %}
+        <section class="card">
+            <h3>
+                {{ match.fighter_one }}
+                vs.
+                {{ match.fighter_two }}
+            </h3>
+
+            <!-- The result display method converts the stored result code
+                 into the human-readable label defined in the Match model. -->
+            <p>
+                <strong>Result:</strong>
+                {{ match.get_result_display }}
+            </p>
+        </section>
+    {% empty %}
+        <!-- This prevents an empty event from appearing broken when
+             staff have not arranged any matchups yet. -->
+        <section class="card">
+            <p>No matchups have been added to this event yet.</p>
+        </section>
+    {% endfor %}
+{% endblock %}
+
+

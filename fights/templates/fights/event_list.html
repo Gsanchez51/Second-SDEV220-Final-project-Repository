@@ -1,0 +1,42 @@
+{% extends 'fights/base.html' %}
+
+{% block title %}Fight Events | Fight Management System{% endblock %}
+
+{% block content %}
+    <h2>Fight Events</h2>
+    <p class="muted">View scheduled and completed fight events.</p>
+
+    <!-- The events collection is supplied by the event_list view repeats for every event returned by the database -->
+    {% for event in events %}
+        <section class="card">
+            <h2>{{ event.name }}</h2>
+
+            <p>
+                <strong>Date:</strong> {{ event.date }}
+            </p>
+
+            <p>
+                <strong>Start time:</strong> {{ event.start_time }}
+            </p>
+
+            <p>
+                <strong>Location:</strong> {{ event.location }}
+            </p>
+
+            <!-- get_status_display() converts the stored status code into its readable label defined in the model choices -->
+            <p>
+                <strong>Status:</strong> {{ event.get_status_display }}
+            </p>
+
+            <!-- Pass the event's database ID to the detail URL-->
+            <a class="button" href="{% url 'event_detail' pk=event.pk %}">
+                View Event
+            </a>
+        </section>
+    {% empty %}
+        <!-- Djanio displays if events collection is empty -->
+        <section class="card">
+            <p>No fight events have been created yet.</p>
+        </section>
+    {% endfor %}
+{% endblock %}
