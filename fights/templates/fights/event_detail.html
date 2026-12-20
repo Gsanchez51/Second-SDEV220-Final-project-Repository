@@ -10,7 +10,16 @@
         <h2>{{ event.name }}</h2>
 
         <p><strong>Date:</strong> {{ event.date }}</p>
-        <p><strong>Start time:</strong> {{ event.start_time }}</p>
+        <p>
+            <strong>Time:</strong>
+            {{ event.start_time|time:"g:i A" }}
+            –
+            {% if event.end_time %}
+                {{ event.end_time|time:"g:i A" }}
+            {% else %}
+                Not specified
+            {% endif %}
+        </p>
         <p><strong>Location:</strong> {{ event.location }}</p>
 
         <!-- Display the readable event status instead of its database code. -->
@@ -24,9 +33,15 @@
     {% for match in matches %}
         <section class="card">
             <h3>
-                {{ match.fighter_one }}
-                vs.
-                {{ match.fighter_two }}
+                <a href="{% url 'fighter_detail' pk=match.fighter_one.pk %}">
+                    {{ match.fighter_one }}
+                </a>
+
+                <span>vs.</span>
+
+                <a href="{% url 'fighter_detail' pk=match.fighter_two.pk %}">
+                    {{ match.fighter_two }}
+                </a>
             </h3>
 
             <!-- The result display method converts the stored result code

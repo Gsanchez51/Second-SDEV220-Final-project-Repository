@@ -11,12 +11,13 @@ from .models import FightEvent, Fighter, Match
 class FightEventForm(forms.ModelForm):
     class Meta:
         model = FightEvent
-        fields = ['name', 'date', 'start_time', 'location', 'status']
+        fields = ['name', 'date', 'start_time', 'end_time', 'location', 'status']
 
         # Use browser-native date and time controls for easier scheduling
         widgets = {
-            'date': forms.DateInput(attrs={'type': 'date'}),
-            'start_time': forms.TimeInput(attrs={'type': 'time'}),
+        'date': forms.DateInput(attrs={'type': 'date'}),
+        'start_time': forms.TimeInput(attrs={'type': 'time'}),
+        'end_time': forms.TimeInput(attrs={'type': 'time'}),
         }
 
 

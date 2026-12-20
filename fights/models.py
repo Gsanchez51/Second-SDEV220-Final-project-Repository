@@ -32,6 +32,7 @@ class FightEvent(models.Model):
     name = models.CharField(max_length=100)
     date = models.DateField()
     start_time = models.TimeField()
+    end_time = models.TimeField()
     location = models.CharField(max_length=150)
 
     status = models.CharField(
@@ -44,6 +45,16 @@ class FightEvent(models.Model):
 
     def __str__(self):
         return f"{self.name} - {self.date}"
+
+    def clean(self):
+        # Makes it so events end date can't be before start date
+        from django.core.exceptions import ValidationError
+
+        if self.start_time and self.end_time:
+            if self.end_time <= self.start_time:
+                raise ValidationError({
+                    'end_time': 'The end time must be later than the start time.'
+                })
 
 
 class Match(models.Model):

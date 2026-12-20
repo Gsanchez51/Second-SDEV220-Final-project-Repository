@@ -15,8 +15,15 @@
                 <strong>Date:</strong> {{ event.date }}
             </p>
 
-            <p>
-                <strong>Start time:</strong> {{ event.start_time }}
+            <p class="muted">
+                <strong>Time:</strong>
+                {{ event.start_time|time:"g:i A" }}
+                –
+                {% if event.end_time %}
+                    {{ event.end_time|time:"g:i A" }}
+                {% else %}
+                    Not specified
+                {% endif %}
             </p>
 
             <p>

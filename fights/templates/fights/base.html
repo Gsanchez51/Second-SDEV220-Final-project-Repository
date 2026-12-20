@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -29,6 +30,14 @@
             font-size: 24px;
         }
 
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
         nav {
             margin-top: 12px;
         }
@@ -42,6 +51,21 @@
             padding: 0;
             font: inherit;
             cursor: pointer;
+        }
+
+        /* Underline navigation links when hovered. */
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .account-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .account-info form {
+            margin: 0;
         }
 
         main {
@@ -85,32 +109,36 @@
 
 <body>
     <header>
-        <h1>Fight Management System</h1>
+        <div class="header-content">
+            <div>
+                <h1>Fight Management System</h1>
 
-        <nav>
-            <!-- The named URL keeps navigation working if the URL pattern changes. -->
-            <a href="{% url 'event_list' %}">Fight Events</a>
+                <nav>
+                    <!-- The named URL keeps navigation working if the URL pattern changes. -->
+                    <a href="{% url 'event_list' %}">Fight Events</a>
 
-            <a href="{% url 'fighter_list' %}">Fighters</a>
+                    <a href="{% url 'fighter_list' %}">Fighters</a>
 
-            <!-- Only authenticated users see their account information and logout option. -->
+                    {% if user.is_authenticated and user.is_staff %}
+                        <a href="{% url 'event_create' %}">Create Event</a>
+                    {% endif %}
+                </nav>
+            </div>
+
+            <!-- Account information is separated from navigation and aligned to the right. -->
             {% if user.is_authenticated %}
-                <span>Logged in as {{ user.username }}</span>
+                <div class="account-info">
+                    <span>Logged in as {{ user.username }}</span>
 
-                <!-- Logout uses POST to avoid changing authentication state through a simple link.
-                     The CSRF token protects this form against cross-site request forgery. -->
-                <form method="post"
-                      action="{% url 'logout' %}"
-                      style="display: inline;">
-                    {% csrf_token %}
-                    <button type="submit">Log out</button>
-                </form>
+                    <!-- Logout uses POST to avoid changing authentication state through a simple link.
+                         The CSRF token protects this form against cross-site request forgery. -->
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit">Log out</button>
+                    </form>
+                </div>
             {% endif %}
-            
-            {% if user.is_authenticated and user.is_staff %}
-                <a href="{% url 'event_create' %}">Create Event</a>
-            {% endif %}
-        </nav>
+        </div>
     </header>
 
     <main>
