@@ -27,6 +27,7 @@ The application provides a centralized interface for managing fighter informatio
 
  Installation and Setup
 
+
 ### 1. Download the Project
 
 Locate the empty folder location you wish to set up the document in
@@ -42,23 +43,31 @@ Navigate into the downloaded project folder:
 
 cd Second-SDEV220-Final-project-Repository
 
+
 ### 2. Create a Virtual Environment
 
 Create a new Python virtual environment:
 
 python -m venv .venv
 
-NOTE some devices if python isnt working or isn't present try using py -m venv .venv
+
+NOTE: On some devices, if Python isn't working or isn't present, try using the 
+py version located below; otherwise, skip it
+
+py -m venv .venv
+
 
 Activate it on Windows:
 
 .venv\Scripts\activate
+
 
 ### 3. Install Dependencies
 
 Install the required Python packages:
 
 pip install -r requirements.txt
+
 
 ### 4. Set Up the Database
 
@@ -75,10 +84,10 @@ Create an administrator account:
 
 python manage.py createsuperuser
 
-
 Follow the prompts to create a username and password.
 
 Staff accounts can access the application's management features. 
+
 
 ### 6. Start the Development Server
 
@@ -89,13 +98,14 @@ python manage.py runserver
 Open the application in a web browser:
 
 locate the local address given to you in the terminal copy and paste to browser
+it should be located under Starting development server at "_______"
 To access the admin section use /admin after the address
 
 ## Using the Application
 
 1. Log in using your account.
 2. Create fighters and events from the navigation bar
-3. Open an event to view its details and scheduled matchups.
+3. After creating go to Fight Events to view individual event details and schedule matchups.
 4. Use the Fighter Directory to view registered active fighters.
 5. Open individual fighter profiles to review their fight history and records.
 
@@ -111,6 +121,6 @@ Staff users have additional permissions to:
 - Add matchups to events.
 - Update fight results.
 
-Users are able to view sites content but not edit
+Registered Users can view the site's content but not edit it
 
-non logged in users are unable to view anything locked to the admin page
+Non-registered users are unable to view anything and are locked to the login page
