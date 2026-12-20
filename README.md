@@ -29,7 +29,12 @@ The application provides a centralized interface for managing fighter informatio
 
 ### 1. Download the Project
 
-Clone the GitHub repository:
+Locate the empty folder location you wish to set up the document in
+
+Open Command Prompt in administrator mode and use Example:  cd /d C:\"your file location"
+to go to your folder
+
+Then clone the GitHub repository:
 
 git clone https://github.com/Gsanchez51/Second-SDEV220-Final-project-Repository.git
 
@@ -42,6 +47,8 @@ cd Second-SDEV220-Final-project-Repository
 Create a new Python virtual environment:
 
 python -m venv .venv
+
+NOTE some devices if python isnt working or isn't present try using py -m venv .venv
 
 Activate it on Windows:
 
