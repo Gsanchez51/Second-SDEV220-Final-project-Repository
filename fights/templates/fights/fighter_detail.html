@@ -4,21 +4,32 @@
 {% extends 'fights/base.html' %}
 
 {% block content %}
-    <h1>{{ fighter.first_name }} {{ fighter.last_name }}</h1>
+    {% if request.GET.from_event %}
+        <a href="{% url 'event_detail' pk=request.GET.from_event %}">
+        &larr; Back to Event
+        </a>
+    {% else %}
+        <a href="{% url 'fighter_list' %}">
+            &larr; Back to Fighter Directory
+        </a>
+    {% endif %}
 
-    <p>
-        <strong>Weight Class:</strong>
-        {{ fighter.weight_class|default:"Not specified" }}
-    </p>
+    <section class="card">
+        <h2>{{ fighter.first_name }} {{ fighter.last_name }}</h2>
 
-    <p>
-        <strong>Status:</strong>
-        {% if fighter.active %}
-            Active
-        {% else %}
-            Inactive
-        {% endif %}
-    </p>
+        <p>
+            <strong>Weight Class:</strong>
+            {{ fighter.weight_class|default:"Not specified" }}
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            {% if fighter.active %}
+                Active
+            {% else %}
+                Inactive
+            {% endif %}
+        </p>
 
     <h2>Fight Record</h2>
 
@@ -52,9 +63,6 @@
         </article>
     {% empty %}
         <p>This fighter has no recorded matchups yet.</p>
+    </section>
     {% endfor %}
-
-    <p>
-        <a href="{% url 'fighter_list' %}">Back to Fighter Directory</a>
-    </p>
 {% endblock %}

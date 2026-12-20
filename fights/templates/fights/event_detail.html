@@ -33,13 +33,13 @@
     {% for match in matches %}
         <section class="card">
             <h3>
-                <a href="{% url 'fighter_detail' pk=match.fighter_one.pk %}">
+                <a href="{% url 'fighter_detail' pk=match.fighter_one.pk %}?from_event={{ event.pk }}">
                     {{ match.fighter_one }}
                 </a>
 
                 <span>vs.</span>
 
-                <a href="{% url 'fighter_detail' pk=match.fighter_two.pk %}">
+                <a href="{% url 'fighter_detail' pk=match.fighter_two.pk %}?from_event={{ event.pk }}">
                     {{ match.fighter_two }}
                 </a>
             </h3>
@@ -57,16 +57,15 @@
         <section class="card">
             <p>No matchups have been added to this event yet.</p>
         </section>
-
-
-        {% if user.is_authenticated and user.is_staff %}
+    {% endfor %}
+    <!--Allows additional matchups no even if a match is already present-->
+            {% if user.is_authenticated and user.is_staff %}
         <p>
             <a href="{% url 'matchup_create' pk=event.pk %}">
                 Add Matchup
             </a>
         </p>
         {% endif %}
-    {% endfor %}
 {% endblock %}
 
 

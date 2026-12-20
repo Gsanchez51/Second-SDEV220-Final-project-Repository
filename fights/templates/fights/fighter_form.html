@@ -1,0 +1,21 @@
+{% extends 'fights/base.html' %}
+
+{% block content %}
+    <h1>Add Fighter</h1>
+
+    <article class="post">
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">Save Fighter</button>
+        </form>
+    </article>
+
+    <p>
+        <a href="{% url 'fighter_list' %}">
+            &larr; Back to Fighter Directory
+        </a>
+    </p>
+{% endblock %}

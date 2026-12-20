@@ -20,5 +20,6 @@ urlpatterns = [
 
     # Fighter directory and individual profiles.
     path('fighters/', views.fighter_list, name='fighter_list'),
+    path('fighters/new/', views.fighter_create, name='fighter_create'),
     path('fighters/<int:pk>/', views.fighter_detail, name='fighter_detail'),
 ]

@@ -20,6 +20,11 @@ class FightEventForm(forms.ModelForm):
         'end_time': forms.TimeInput(attrs={'type': 'time'}),
         }
 
+class FighterForm(forms.ModelForm):
+    class Meta:
+        model = Fighter
+        fields = ['first_name', 'last_name', 'weight_class', 'active']
+
 
 class MatchForm(forms.ModelForm):
     class Meta:
@@ -37,3 +42,4 @@ class MatchForm(forms.ModelForm):
         self.fields['fighter_two'].queryset = Fighter.objects.filter(
             active=True
         ).order_by('last_name', 'first_name')
+

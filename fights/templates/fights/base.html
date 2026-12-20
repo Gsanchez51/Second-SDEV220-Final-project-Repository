@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <title>{% block title %}Fight Management System{% endblock %}</title>
 
@@ -14,8 +15,8 @@
 
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
+            font-family: 'Roboto Condensed', sans-serif;
+            background-color: #b1a9a9;
             color: #222;
         }
 
@@ -28,6 +29,35 @@
         header h1 {
             margin: 0;
             font-size: 24px;
+            font-weight: 800;
+        }
+
+        /* Keep page headings prominent. */
+        h1,
+        .page-title {
+            font-weight: 800 !important;
+        }
+        h2,
+        h3 {
+            font-weight: 700;
+        }
+
+        .page-title {
+            font-weight: 800;
+        }
+
+        /* Give navigation and buttons a slightly heavier appearance. */
+        nav a,
+        nav button,
+        .button,
+        .orange-button {
+            font-weight: 600;
+        }
+
+        /* Slightly emphasize account information and footer text. */
+        .account-info,
+        footer {
+            font-weight: 500;
         }
 
         .header-content {
@@ -84,6 +114,7 @@
 
         .card h2 {
             margin-top: 0;
+            font-weight: 700;
         }
 
         .button {
@@ -93,6 +124,21 @@
             color: white;
             text-decoration: none;
             border-radius: 4px;
+        }
+
+        .orange-button {
+            display: inline-block;
+            padding: 9px 14px;
+            background-color: #C25100;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        nav a.orange-button:hover {
+            background-color: #963D00;
+            color: white;
+            text-decoration: none;
         }
 
         .muted {
@@ -120,7 +166,8 @@
                     <a href="{% url 'fighter_list' %}">Fighters</a>
 
                     {% if user.is_authenticated and user.is_staff %}
-                        <a href="{% url 'event_create' %}">Create Event</a>
+                        <a href="{% url 'event_create' %}" class="orange-button">Create Event</a>
+                        <a href="{% url 'fighter_create' %}" class="orange-button">Add Fighter</a>
                     {% endif %}
                 </nav>
             </div>

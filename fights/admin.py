@@ -10,7 +10,7 @@ class FighterAdmin(admin.ModelAdmin):
         'last_name',
         'weight_class',
         'active',
-        'user',
+        'created_by',
     )
 
     list_filter = ('active', 'weight_class')
@@ -22,6 +22,13 @@ class FighterAdmin(admin.ModelAdmin):
 
     ordering = ('last_name', 'first_name')
 
+    # Automatically records the staff member who creates a fighter.
+    # Editing an existing fighter does not change the original creator.
+    def save_model(self, request, obj, form, change):
+        if not change:
+            obj.created_by = request.user
+
+        super().save_model(request, obj, form, change)
 
 @admin.register(FightEvent)
 class FightEventAdmin(admin.ModelAdmin):

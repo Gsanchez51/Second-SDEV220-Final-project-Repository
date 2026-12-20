@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import user_passes_test
 from django.shortcuts import get_object_or_404, render
 from django.db.models import Q
 from .models import FightEvent, Fighter, Match
-from .forms import FightEventForm, MatchForm
+from .forms import FightEventForm, FighterForm, MatchForm
 from django.shortcuts import redirect
 
 
@@ -53,6 +53,26 @@ def fighter_list(request):
         'fighters': fighters,
     })
 
+@login_required
+@user_passes_test(lambda user: user.is_staff)
+def fighter_create(request):
+    # Only staff members can register new fighters.
+    if request.method == 'POST':
+        form = FighterForm(request.POST)
+        if form.is_valid():
+            fighter = form.save(commit=False)
+
+            # Record the staff member who registered this fighter.
+            fighter.created_by = request.user
+            fighter.save()
+
+            return redirect('fighter_detail', pk=fighter.pk)
+    else:
+        form = FighterForm()
+
+    return render(request, 'fights/fighter_form.html', {
+        'form': form,
+    })
 
 @login_required
 def fighter_detail(request, pk):

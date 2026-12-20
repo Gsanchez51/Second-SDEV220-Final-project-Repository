@@ -4,13 +4,12 @@ from django.db import models
 
 
 class Fighter(models.Model):
-    # Fighters are able to opitionally have an account login
-    user = models.OneToOneField(
+
+    # Records which staff member registered this fighter
+    created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
-        on_delete=models.SET_NULL,
-        null=True,
-        blank=True,
-        related_name='fighter_profile'
+        on_delete=models.PROTECT,
+        related_name='created_fighters'
     )
 
     first_name = models.CharField(max_length=50)
