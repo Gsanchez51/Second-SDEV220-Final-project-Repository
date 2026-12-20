@@ -1,0 +1,25 @@
+<!--Allows staff to schedule a matchup within an existing event. The event is supplied by the view 
+rather than selected manually, this ensures the matchup belongs to the event being viewed-->
+
+{% extends 'fights/base.html' %}
+
+{% block content %}
+    <h1>Add Matchup</h1>
+
+    <h2>{{ event.name }}</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <!-- The form supplies the two fighter selections and initial result. -->
+        {{ form.as_p }}
+
+        <button type="submit">Add Matchup</button>
+    </form>
+
+    <p>
+        <a href="{% url 'event_detail' pk=event.pk %}">
+            Cancel
+        </a>
+    </p>
+{% endblock %}

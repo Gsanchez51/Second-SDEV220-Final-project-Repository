@@ -1,0 +1,24 @@
+<!--Displays the gym's active fighters with each linking to the individual fighters-->
+
+{% extends 'fights/base.html' %}
+
+{% block content %}
+    <h1>Fighter Directory</h1>
+
+    {% for fighter in fighters %}
+        <article class="post">
+            <h2>
+                <a href="{% url 'fighter_detail' pk=fighter.pk %}">
+                    {{ fighter.first_name }} {{ fighter.last_name }}
+                </a>
+            </h2>
+
+            <p>
+                Weight Class:
+                {{ fighter.weight_class|default:"Not specified" }}
+            </p>
+        </article>
+    {% empty %}
+        <p>No active fighters are currently registered.</p>
+    {% endfor %}
+{% endblock %}

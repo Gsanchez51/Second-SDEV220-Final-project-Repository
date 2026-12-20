@@ -1,0 +1,60 @@
+
+<!--Displays a fighter's information,record, and fight history. The record is calculated from Match records-->
+
+{% extends 'fights/base.html' %}
+
+{% block content %}
+    <h1>{{ fighter.first_name }} {{ fighter.last_name }}</h1>
+
+    <p>
+        <strong>Weight Class:</strong>
+        {{ fighter.weight_class|default:"Not specified" }}
+    </p>
+
+    <p>
+        <strong>Status:</strong>
+        {% if fighter.active %}
+            Active
+        {% else %}
+            Inactive
+        {% endif %}
+    </p>
+
+    <h2>Fight Record</h2>
+
+    <ul>
+        <li>Wins: {{ record.wins }}</li>
+        <li>Losses: {{ record.losses }}</li>
+        <li>Draws: {{ record.draws }}</li>
+        <li>No Contests: {{ record.no_contests }}</li>
+    </ul>
+
+    <h2>Fight History</h2>
+
+    {% for fight in fight_history %}
+        <article class="post">
+            <h3>
+                {{ fighter.first_name }} {{ fighter.last_name }}
+                vs. {{ fight.opponent.first_name }} {{ fight.opponent.last_name }}
+            </h3>
+
+            <p>
+                <strong>Event:</strong> {{ fight.match.event.name }}
+            </p>
+
+            <p>
+                <strong>Date:</strong> {{ fight.match.event.date }}
+            </p>
+
+            <p>
+                <strong>Result:</strong> {{ fight.outcome }}
+            </p>
+        </article>
+    {% empty %}
+        <p>This fighter has no recorded matchups yet.</p>
+    {% endfor %}
+
+    <p>
+        <a href="{% url 'fighter_list' %}">Back to Fighter Directory</a>
+    </p>
+{% endblock %}

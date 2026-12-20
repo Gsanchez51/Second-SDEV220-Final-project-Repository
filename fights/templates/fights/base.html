@@ -91,6 +91,8 @@
             <!-- The named URL keeps navigation working if the URL pattern changes. -->
             <a href="{% url 'event_list' %}">Fight Events</a>
 
+            <a href="{% url 'fighter_list' %}">Fighters</a>
+
             <!-- Only authenticated users see their account information and logout option. -->
             {% if user.is_authenticated %}
                 <span>Logged in as {{ user.username }}</span>
@@ -103,6 +105,10 @@
                     {% csrf_token %}
                     <button type="submit">Log out</button>
                 </form>
+            {% endif %}
+            
+            {% if user.is_authenticated and user.is_staff %}
+                <a href="{% url 'event_create' %}">Create Event</a>
             {% endif %}
         </nav>
     </header>

@@ -1,0 +1,20 @@
+<!--Provides staff with a form for creating a new fight event
+POST request and CSRF token protect the event creation process-->
+
+{% extends 'fights/base.html' %}
+
+{% block content %}
+    <h1>Create Fight Event</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Create Event</button>
+    </form>
+
+    <p>
+        <a href="{% url 'event_list' %}">Cancel</a>
+    </p>
+{% endblock %}
