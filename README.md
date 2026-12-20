@@ -27,7 +27,7 @@ The application provides a centralized interface for managing fighter informatio
 
  Installation and Setup
 
- 1. Download the Project
+### 1. Download the Project
 
 Clone the GitHub repository:
 
@@ -37,7 +37,7 @@ Navigate into the downloaded project folder:
 
 cd Second-SDEV220-Final-project-Repository
 
- 2. Create a Virtual Environment
+### 2. Create a Virtual Environment
 
 Create a new Python virtual environment:
 
@@ -47,13 +47,13 @@ Activate it on Windows:
 
 .venv\Scripts\activate
 
- 3. Install Dependencies
+### 3. Install Dependencies
 
 Install the required Python packages:
 
 pip install -r requirements.txt
 
- 4. Set Up the Database
+### 4. Set Up the Database
 
 Apply the included database migrations:
 
@@ -62,7 +62,7 @@ python manage.py migrate
 This creates a new local SQLite database with the tables required by the application.
 
 
- 5. Create a Staff Account
+### 5. Create a Staff Account
 
 Create an administrator account:
 
