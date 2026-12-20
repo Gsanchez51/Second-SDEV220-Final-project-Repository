@@ -4,8 +4,12 @@ POST request and CSRF token protect the event creation process-->
 {% extends 'fights/base.html' %}
 
 {% block content %}
-    <h1>Create Fight Event</h1>
-
+    {% if event %}
+        <h1>Edit Fight Event</h1>
+    {% else %}
+        <h1>Create Fight Event</h1>
+    {% endif %}
+    
     <form method="post">
         {% csrf_token %}
 

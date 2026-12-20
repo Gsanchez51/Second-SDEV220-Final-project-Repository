@@ -1,0 +1,32 @@
+{% extends 'fights/base.html' %}
+
+{% block title %}Edit Fight Result | Fight Management System{% endblock %}
+
+{% block content %}
+    <h1>Edit Fight Result</h1>
+
+    <section class="card">
+        <h2>
+            {{ match.fighter_one }} vs. {{ match.fighter_two }}
+        </h2>
+
+        <p>
+            <strong>Event:</strong> {{ match.event.name }}
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit" class="button">
+                Save Result
+            </button>
+        </form>
+    </section>
+
+    <p>
+        <a href="{% url 'event_detail' pk=match.event.pk %}">
+            &larr; Back to Event
+        </a>
+    </p>
+{% endblock %}

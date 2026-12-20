@@ -43,3 +43,7 @@ class MatchForm(forms.ModelForm):
             active=True
         ).order_by('last_name', 'first_name')
 
+class MatchResultForm(forms.ModelForm):
+    class Meta:
+        model = Match
+        fields = ['result']
